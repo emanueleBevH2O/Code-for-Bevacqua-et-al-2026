@@ -1,0 +1,25 @@
+This repository contains the scripts used for the analyses in Bevacqua et al. (2026) (submitted under the title "Moderate global warming does not rule out extreme global climate outcomes").
+
+The workflow is organised into three main folders, which should be executed in alphabetical order:
+- aaa_processData_allSectors_v2 
+- bbb_unifiedFinalCodeForMultipleSectors
+- ccc_crossSectorialCorrelation
+- ddd_dataMasks -> no scripts to run here (it contains spatial masks for two sectors)
+
+
+Below is an overview of the execution sequence and the purpose of each folder (All scripts assume working directories and paths are correctly set).
+
+(aaa) This folder contains all preprocessing steps. Run these scripts first. It includes two subfolders:
+- computeLevelGlobalWarming, run step by step:
+--- [step1] Execute start_processData_computeAnnualMeanT_toComputeYearWarming_step1.sh, which launches processData_computeAnnualMeanT_toComputeYearWarming_step1_003.1.sh to compute annual global temperature;
+--- [step2] Run computeYearWarmingAtPlusXdeg_step2_003.R to compute global warming levels. 
+- processData:
+--- Execute start_processData_allStepsTogether_006.sh, which launches other .sh scripts for final preprocessing of CMIP variables in folder aaa.
+
+(bbb) This folder contains the core analysis for all sectors.
+- Execute start_finalRscripts_allsectors_014.5.sh, which launches: 
+(1) analysis_multipleSectors_014.5_v2.R (located in folder bbb; performs all main analyses and saves the majority of figures in bbb);
+(2) crossSectorialCorrelation_014.5_v2.R (located in folder ccc; saves two cross-sector figures in ccc and prints two tables, based on final output from analyses of all sectors).
+
+(ccc) No standalone execution is required here. 
+This folder contains crossSectorialCorrelation_014.5_v2.R, which is automatically called from the start script in folder bbb (as explained above).
